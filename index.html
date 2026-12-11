@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ücretsiz PDF CV Oluşturucu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="editor">
+      <h1>📝 Ücretsiz CV Oluşturucu</h1>
+      <p class="sub">Kayıt yok, filigran yok, ödeme duvarı yok. Veriler yalnızca tarayıcınızda tutulur.</p>
+
+      <div class="toolbar">
+        <button id="btn-print" class="btn primary">🖨️ PDF İndir / Yazdır</button>
+        <button id="btn-sample" class="btn">✨ Örnek Doldur</button>
+        <button id="btn-clear" class="btn">Temizle</button>
+      </div>
+
+      <fieldset>
+        <legend>Görünüm</legend>
+        <div class="grid">
+          <label>Şablon
+            <select id="f-tpl">
+              <option value="classic">Klasik (ATS Uyumlu)</option>
+              <option value="modern">Modern (Sol Şeritli)</option>
+            </select>
+          </label>
+          <label>Vurgu Rengi <input id="f-color" type="color" value="#1e40af"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Kişisel Bilgiler</legend>
+        <div class="grid">
+          <label>Ad Soyad <input data-bind="name" type="text" placeholder="Burak Köse"></label>
+          <label>Unvan <input data-bind="role" type="text" placeholder="Video Prodüksiyon Uzmanı"></label>
+          <label>Telefon <input data-bind="phone" type="text" placeholder="+90 555 000 00 00"></label>
+          <label>E-posta <input data-bind="email" type="email" placeholder="ad@ornek.com"></label>
+          <label>Şehir <input data-bind="location" type="text" placeholder="İstanbul"></label>
+          <label>Web / LinkedIn / GitHub <input data-bind="link" type="text" placeholder="github.com/buurakosee"></label>
+        </div>
+        <div class="grid" style="margin-top:.4rem">
+          <label>Fotoğraf (isteğe bağlı) <input id="photo" type="file" accept="image/*"></label>
+          <button id="photo-clear" class="btn small" type="button" style="align-self:end">Fotoğrafı Kaldır</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Özet / Hakkımda</legend>
+        <textarea data-bind="summary" rows="3" placeholder="Kısa profesyonel özetiniz..."></textarea>
+      </fieldset>
+
+      <fieldset>
+        <legend>İş Deneyimi</legend>
+        <div id="exp-list"></div>
+        <button id="add-exp" class="btn small" type="button">＋ Deneyim Ekle</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Eğitim</legend>
+        <div id="edu-list"></div>
+        <button id="add-edu" class="btn small" type="button">＋ Eğitim Ekle</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Yetenekler &amp; Diller</legend>
+        <label>Yetenekler (virgülle ayırın)
+          <textarea data-bind="skills" rows="2" placeholder="Premiere Pro, After Effects, Python, Proje Yönetimi"></textarea>
+        </label>
+        <label>Yabancı Diller
+          <input data-bind="languages" type="text" placeholder="Türkçe (Ana dil), İngilizce (B2)">
+        </label>
+      </fieldset>
+
+      <div class="toolbar">
+        <button id="btn-export" class="btn small" type="button">⬇ JSON Yedek</button>
+        <label class="btn small">⬆ JSON Yükle<input id="import" type="file" accept=".json,application/json" hidden></label>
+      </div>
+    </aside>
+
+    <main class="preview"><article id="cv" class="sheet classic"></article></main>
+  </div>
+
+  <script src="utils.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

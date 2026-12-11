@@ -1,0 +1,59 @@
+* { box-sizing:border-box; }
+body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:#e5e7eb; color:#111827; }
+.layout { display:grid; grid-template-columns:430px 1fr; min-height:100vh; }
+.editor { background:#fff; padding:1rem 1.2rem 3rem; overflow-y:auto; height:100vh; position:sticky; top:0; border-right:1px solid #d1d5db; }
+.editor h1 { font-size:1.25rem; margin:0 0 .3rem; }
+.sub { margin:0 0 .7rem; font-size:.8rem; color:#4b5563; }
+.toolbar { display:flex; gap:.4rem; flex-wrap:wrap; margin:.5rem 0; }
+.btn { display:inline-block; background:#f3f4f6; border:1px solid #d1d5db; border-radius:8px; padding:.5rem .8rem; cursor:pointer; font-size:.84rem; color:#111827; font-weight:600; }
+.btn.primary { background:#1e40af; border-color:#1e40af; color:#fff; }
+.btn.small { padding:.35rem .65rem; font-size:.78rem; margin-top:.4rem; }
+fieldset { border:1px solid #e5e7eb; border-radius:10px; margin:.8rem 0; padding:.6rem .8rem .8rem; }
+legend { font-weight:700; font-size:.85rem; padding:0 .35rem; }
+label { display:block; font-size:.78rem; color:#4b5563; margin-top:.45rem; }
+input, select, textarea { width:100%; margin-top:.2rem; padding:.45rem .55rem; border:1px solid #d1d5db; border-radius:6px; font:inherit; font-size:.88rem; color:#111827; background:#fff; }
+input[type="color"] { height:36px; padding:.15rem; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:0 .7rem; }
+.block { border:1px dashed #d1d5db; border-radius:8px; padding:.5rem; margin-bottom:.5rem; }
+.block .del { float:right; background:none; border:0; color:#dc2626; cursor:pointer; font-size:.78rem; }
+
+.preview { padding:1.5rem; display:flex; justify-content:center; align-items:flex-start; }
+.sheet { --accent:#1e40af; background:#fff; width:210mm; min-height:297mm; padding:14mm 16mm; box-shadow:0 4px 24px rgba(0,0,0,.15); font-size:10.2pt; line-height:1.45; color:#111827; }
+.cv-head { display:flex; justify-content:space-between; align-items:center; gap:1rem; border-bottom:2px solid var(--accent); padding-bottom:.7rem; margin-bottom:.9rem; }
+.cv-name { font-size:20pt; font-weight:800; color:var(--accent); line-height:1.15; }
+.cv-role { font-size:11.5pt; font-weight:600; color:#374151; margin-top:.15rem; }
+.cv-contact { font-size:9pt; color:#4b5563; margin-top:.35rem; display:flex; flex-wrap:wrap; gap:.3rem .9rem; }
+.cv-photo { width:78px; height:78px; object-fit:cover; border-radius:50%; border:2px solid var(--accent); flex-shrink:0; }
+.cv-sec { margin-top:.9rem; }
+.cv-sec h2 { font-size:10.5pt; text-transform:uppercase; letter-spacing:.6px; color:var(--accent); border-bottom:1px solid #e5e7eb; padding-bottom:.2rem; margin:0 0 .45rem; }
+.cv-item { margin-bottom:.6rem; }
+.cv-item-top { display:flex; justify-content:space-between; gap:.5rem; font-weight:700; }
+.cv-item-sub { font-size:9.2pt; color:#4b5563; }
+.cv-bullets { margin:.25rem 0 0 1.1rem; padding:0; }
+.cv-bullets li { margin-bottom:.15rem; }
+.tags { display:flex; flex-wrap:wrap; gap:.35rem; }
+.tag { background:#f3f4f6; border:1px solid #e5e7eb; padding:.15rem .5rem; border-radius:6px; font-size:9pt; }
+
+/* Modern 2 sütunlu şablon */
+.sheet.modern { padding:0; display:grid; grid-template-columns:68mm 1fr; }
+.sheet.modern .side { background:#f8fafc; border-right:3px solid var(--accent); padding:14mm 8mm; }
+.sheet.modern .main { padding:14mm 12mm; }
+.sheet.modern .cv-head { display:block; border-bottom:0; margin-bottom:.6rem; }
+.sheet.modern .cv-photo { margin-bottom:.6rem; width:92px; height:92px; }
+.sheet.modern .cv-contact { display:block; }
+.sheet.modern .cv-contact span { display:block; margin-bottom:.2rem; }
+
+@media (max-width:1000px) {
+  .layout { grid-template-columns:1fr; }
+  .editor { height:auto; position:static; }
+  .sheet { width:100%; min-height:auto; padding:1rem; }
+  .sheet.modern { grid-template-columns:1fr; }
+}
+@page { size:A4; margin:0; }
+@media print {
+  body { background:#fff; }
+  .editor { display:none; }
+  .layout { display:block; }
+  .preview { padding:0; }
+  .sheet { box-shadow:none; width:100%; min-height:297mm; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+}
